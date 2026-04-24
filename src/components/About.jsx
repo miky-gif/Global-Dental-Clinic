@@ -1,35 +1,40 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 function About() {
+    useEffect(() => {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+    }, []);
+
     return (
-        <section className="about" id="apropos">
-            <div className="container">
-                <div className="about-wrapper">
-                    <div className="about-content-refined" data-aos="fade-up">
-                        <div className="about-subtitle-row">
-                            <span className="about-dash"></span>
-                            <span className="about-subtitle-text">À propos de nous</span>
-                        </div>
-                        <h2 className="about-title-refined">
-                            Dédiés à votre santé <br />
-                            <span>bucco-dentaire</span>
-                        </h2>
-                        <p className="about-description-refined">
-                            <strong>Au Cabinet Dentaire Smile</strong> nous mettons notre savoir-faire au service de votre santé bucco-dentaire dans un cadre accueillant et respectueux. Nous accompagnons chaque patient avec attention, en privilégiant la sécurité, le confort et des soins adaptés à ses besoins.
-                        </p>
-                        <Link to="/apropos" className="btn-about">Voir plus</Link>
+        <section id="about" className="about">
+            <div className="container about-wrapper">
+                <div className="about-content-refined" data-aos="fade-right">
+                    <div className="about-subtitle-row">
+                        <div className="about-dash"></div>
+                        <span className="about-subtitle-text">Qui Sommes-Nous</span>
                     </div>
-                    <div className="about-image-refined" data-aos="fade-up" data-aos-delay="200">
-                        <img
-                            src="/images/about/about-cabinet.jpg"
-                            alt="Cabinet Dentaire Smile"
-                            className="img-rounded"
-                        />
-                    </div>
+                    <h2 className="about-title-refined">
+                        Une dentisterie attentive pour une <span>vie meilleure.</span>
+                    </h2>
+                    <p className="about-description-refined">
+                        Chez <strong>Global Dental Clinic</strong>, nous pensons qu'un sourire sain est important pour votre quotidien. Notre clinique dispose des équipements nécessaires pour offrir des soins précis et confortables.
+                        <br /><br />
+                        Notre équipe de spécialistes dévoués s'engage à vous fournir des traitements personnalisés dans un environnement relaxant et professionnel.
+                    </p>
+                    <a href="/about" className="btn-about">Découvrir Notre Clinique</a>
+                </div>
+
+                <div className="about-image-refined" data-aos="fade-left">
+                    <img src="/images/about/about-1.jpg" alt="Global Dental Clinic Interior" className="img-rounded" />
                 </div>
             </div>
         </section>
-    )
+    );
 }
 
-export default About
+export default About;

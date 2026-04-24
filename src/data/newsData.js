@@ -20,7 +20,7 @@ export const newsArticles = [
             
             <p>Merci de faire partie de notre histoire et de continuer à nous accorder votre confiance pour les années à venir.</p>
             
-            <p><em>— L'équipe du Cabinet Dentaire Smile</em></p>
+            <p><em>— L'équipe de Global Dental Clinic</em></p>
         `
     }
 ];

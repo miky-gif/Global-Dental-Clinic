@@ -9,12 +9,13 @@ function NewsPage() {
         setExpandedId(expandedId === id ? null : id);
     };
     return (
-        <div className="news-page">
-            {/* Hero Section */}
-            <div className="news-page-hero" data-aos="fade-in">
-                <div className="news-page-hero-content">
-                    <h4>Actualités</h4>
-                    <h1>Toute l'actu Smile, sans vous déplacer.</h1>
+        <div className="news-page-modern">
+            {/* Shared Premium Hero */}
+            <div className="page-hero-premium" style={{backgroundImage: 'url(/images/news-hero.jpg)'}} data-aos="fade-in">
+                <div className="hero-overlay"></div>
+                <div className="container hero-inner">
+                    <span className="hero-badge">Actualités</span>
+                    <h1 className="hero-heading">Restez informé des activités de votre clinique</h1>
                 </div>
             </div>
 

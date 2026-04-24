@@ -1,66 +1,71 @@
-import { FiFacebook, FiInstagram, FiTwitter, FiLinkedin, FiPhone, FiMail, FiMapPin, FiClock } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
-
 function Footer() {
     return (
         <footer className="footer-refined">
             <div className="container">
-                <div className="footer-grid-refined">
+                <div className="footer-top-refined">
                     <div className="footer-brand-refined">
-                        <Link to="/" className="footer-logo-link">
-                            <img src="/logo.png" alt="Cabinet Dentaire Smile" className="footer-logo-img" />
-                        </Link>
-                        <p className="footer-description-refined">
-                            Votre cabinet dentaire de confiance. Des soins de qualité dans un cadre chaleureux et rassurant pour prendre soin de votre sourire.
+                        <div className="footer-logo-text">Global Dental</div>
+                        <p className="footer-desc-refined">
+                            Précision, confort et soins avancés pour toute votre famille. Découvrez un nouveau standard en dentisterie moderne.
                         </p>
-                        <div className="social-links-refined">
-                            <a href="#" className="social-link-refined" aria-label="Facebook"><FiFacebook /></a>
-                            {/* <a href="#" className="social-link-refined" aria-label="Instagram"><FiInstagram /></a> */}
-                            <a href="#" className="social-link-refined" aria-label="Twitter"><FiTwitter /></a>
-                            <a href="#" className="social-link-refined" aria-label="LinkedIn"><FiLinkedin /></a>
+                        <div className="footer-social-refined">
+                            <a href="#" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i className="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div className="footer-links-group">
+                        <div className="footer-column-refined">
+                            <h4>Liens Rapides</h4>
+                            <ul>
+                                <li><a href="/">Accueil</a></li>
+                                <li><a href="/about">À Propos</a></li>
+                                <li><a href="/services">Nos Services</a></li>
+                                <li><a href="/gallery">Galerie</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div className="footer-column-refined">
+                            <h4>Infos Patients</h4>
+                            <ul>
+                                <li><a href="/appointment">Prendre Rendez-vous</a></li>
+                                <li><a href="#">Assurances</a></li>
+                                <li><a href="#">Dossier Patient</a></li>
+                                <li><a href="/contact">Contactez-nous</a></li>
+                            </ul>
                         </div>
                     </div>
 
-                    <div className="footer-column-refined">
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><Link to="/">Accueil</Link></li>
-                            <li><Link to="/apropos">À propos</Link></li>
-                            <li><Link to="/services">Services</Link></li>
-                            <li><Link to="/galerie">Galerie</Link></li>
-                            <li><Link to="/contact">Prendre RDV</Link></li>
-                            <li><Link to="/actualites">Actualités</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-column-refined">
-                        <h4>Services</h4>
-                        <ul>
-                            <li><Link to="/services#consultation">Consultation</Link></li>
-                            <li><Link to="/services#orthodontie">Orthodontie</Link></li>
-                            <li><Link to="/services#implantologie">Implantologie</Link></li>
-                            <li><Link to="/services#blanchiment">Esthétique</Link></li>
-                            <li><Link to="/services#restauratrice">Pédodontie</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-column-refined">
-                        <h4>Contact & Acces</h4>
-                        <ul className="footer-contact-list-refined">
-                            <li><FiPhone /> <span>+237 233 44 45 68 / +237 675 06 99 63</span></li>
-                            <li><FiMail /> <span>cabinetssmile@yahoo.com</span></li>
-                            <li><FiMapPin /> <span>Bafoussam - Tamdja, 1er étage Immeuble Quifeurou</span></li>
-                            <li><FiClock /> <span>Tous les jours, du lundi au dimanche, 24h/24 et 7j/7</span></li>
+                    <div className="footer-contact-refined">
+                        <h4>Contact</h4>
+                        <ul className="footer-contact-list">
+                            <li>
+                                <strong>Adresse :</strong>
+                                <span>Douala, Cameroun</span>
+                            </li>
+                            <li>
+                                <strong>Email :</strong>
+                                <a href="mailto:GlobalDentalClinic@yahoo.com">GlobalDentalClinic@yahoo.com</a>
+                            </li>
+                            <li>
+                                <strong>Téléphone :</strong>
+                                <a href="tel:+237233444568">+237 233 444 568</a>
+                            </li>
+                            <li>
+                                <strong>Horaires :</strong>
+                                <span>Lun - Ven : 8h00 - 18h00<br/>Sam : 9h00 - 14h00</span>
+                            </li>
                         </ul>
                     </div>
                 </div>
-
+                
                 <div className="footer-bottom-refined">
-                    <p>© 2026 Cabinet Dentaire Smile. Tous droits réservés.</p>
+                    <p>&copy; {new Date().getFullYear()} Global Dental Clinic. Tous droits réservés.</p>
                 </div>
             </div>
         </footer>
-    )
+    );
 }
 
-export default Footer
+export default Footer;

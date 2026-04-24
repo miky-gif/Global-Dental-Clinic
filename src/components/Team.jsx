@@ -1,135 +1,88 @@
-// import { FiFacebook, FiTwitter, FiInstagram } from 'react-icons/fi'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, Navigation, Pagination } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination } from 'swiper/modules';
+import { useEffect } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+import 'swiper/css';
+import 'swiper/css/pagination';
 
 function Team() {
+    useEffect(() => {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+    }, []);
+
     const team = [
         {
-            name: 'Dr. BOUTCHOUANG Raoul',
-            role: 'Chirurgien-Dentiste Orthodontiste',
-            img: '/images/team/dr-boutchouang-raoul.jpg',
-            oncdc: '257'
+            id: 1,
+            name: "Dr SI MVONDO M Marie Michèle ",
+            role: "Chirurgien Dentiste",
+            image: "/images/team/Dr si mvondo M marie.jpg"
         },
         {
-            name: 'Dr. SAMEN Hermann',
-            role: 'Chirurgien-Dentiste',
-            img: '/images/team/dr-samen-hermann.jpg',
-            oncdc: '361'
+            id: 2,
+            name: "Dr NAYANG Innocent ",
+            role: "Chirurgien Dentiste",
+            image: "/images/team/dr nayang innocent.jpg"
         },
         {
-            name: 'Dr. MAGOUOH Sorèle',
-            role: 'Chirurgien-Dentiste',
-            img: '/images/team/dr-magouoh-sorele.jpg',
-            oncdc: '383'
+            id: 3,
+            name: "Mme YOUGOUA NGATCHOUE Olivia Armelle",
+            role: "Secrétaire/ assistante dentaire ",
+            image: "/images/team/Mme YOUGOUA NGATCHOUE Olivia Armelle.jpg"
         },
         {
-            name: 'Dr. MANYA Laetitia',
-            role: 'Chirurgien-Dentiste',
-            img: '/images/team/dr-manya-laetitia.jpg',
-            oncdc: '633'
-        },
-        {
-            name: 'Dr. WANANG Eva',
-            role: 'Chirurgien-Dentiste',
-            img: '/images/team/dr-wanang-eva.jpg',
-            oncdc: '1120'
-        },
-        {
-            name: 'Dr. SIMO Arthur',
-            role: 'Chirurgien-Dentiste',
-            img: '/images/team/dr-simo-arthur.jpg',
-            oncdc: '1121'
-        },
-        {
-            name: 'Mme ATONFACK Stéphanie Laure',
-            role: 'Assistante Administrative - Comptable',
-            img: '/images/team/mlle-atonfack-stephanie.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mlle ANNA SEEM',
-            role: 'Assistante Administrative - Comptable',
-            img: '/images/team/mlle-anna-seem.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mlle METCHOUAGUI Blandine',
-            role: 'Assistante Administrative - Comptable',
-            img: '/images/team/mlle-metchouagui-blandine.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mme MAWA Caroline',
-            role: 'Assistante Dentaire',
-            img: '/images/team/mme-mawa-caroline.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mme DOUGLA Christelle',
-            role: 'Assistante Dentaire',
-            img: '/images/team/mme-dougla-christelle.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mme DONFACK Esther',
-            role: 'Assistante Dentaire',
-            img: '/images/team/mme-donfack-esther.jpg',
-            oncdc: null
-        },
-        {
-            name: 'Mme ADIFFO Valoide',
-            role: 'Assistante Dentaire',
-            img: '/images/team/mme-adiffo-valoide.jpg',
-            oncdc: null
+            id: 4,
+            name: "Mme DJEUPA NKOUAMO Alvine Dulriche",
+            role: "Assistante dentaire",
+            image: "/images/team/Mme DJEUPA NKOUAMO Alvine Dulriche.jpg"
         }
-    ]
+    ];
 
     return (
-        <section className="team-refined" id="equipe">
+        <section id="team" className="team-refined">
             <div className="container">
                 <div className="team-header-refined" data-aos="fade-up">
-                    <h4 className="team-subtitle-refined">Notre Équipe</h4>
-                    <h2 className="team-title-refined">Une équipe attentive et disponible pour assurer votre prise en charge</h2>
+                    <span className="team-subtitle-refined">Nos Spécialistes</span>
+                    <h2 className="team-title-refined">Rencontrez l'Équipe Médicale</h2>
+                    <p className="services-description-refined">
+                        Des professionnels dévoués engagés pour votre santé bucco-dentaire et votre confort.
+                    </p>
                 </div>
 
-                <Swiper
-                    modules={[Autoplay, Navigation, Pagination]}
-                    spaceBetween={30}
-                    slidesPerView={1}
-                    autoplay={{ delay: 3500, disableOnInteraction: false }}
-                    navigation={true}
-                    pagination={{ clickable: true }}
-                    breakpoints={{
-                        640: { slidesPerView: 2 },
-                        1024: { slidesPerView: 3 }
-                    }}
-                    className="team-swiper"
-                    data-aos="fade-up"
-                >
-                    {team.map((member, index) => (
-                        <SwiperSlide key={index}>
-                            <div className="team-card-refined">
-                                <div className="team-image-refined">
-                                    <img src={member.img} alt={member.name} />
+                <div className="team-grid-refined" data-aos="fade-up" data-aos-delay="200">
+                    <Swiper
+                        modules={[Autoplay, Pagination]}
+                        spaceBetween={32}
+                        slidesPerView={1}
+                        autoplay={{ delay: 3000, disableOnInteraction: false }}
+                        pagination={{ clickable: true }}
+                        breakpoints={{
+                            640: { slidesPerView: 2 },
+                            1024: { slidesPerView: 4 }
+                        }}
+                        className="team-swiper-modern"
+                    >
+                        {team.map((member) => (
+                            <SwiperSlide key={member.id}>
+                                <div className="team-card-refined">
+                                    <div className="team-image-refined">
+                                        <img src={member.image} alt={member.name} />
+                                    </div>
+                                    <div className="team-info-refined">
+                                        <h3 className="team-name-refined">{member.name}</h3>
+                                        <span className="team-role-refined">{member.role}</span>
+                                    </div>
                                 </div>
-                                <h3 className="team-name-refined">{member.name}</h3>
-                                <p className="team-role-refined">{member.role}</p>
-                                {member.oncdc && <p className="team-reg-refined">ONCDC N° {member.oncdc}</p>}
-                                {/* <div className="team-socials-refined">
-                                    <a href="#" className="social-icon-refined"><FiFacebook /></a>
-                                    <a href="#" className="social-icon-refined"><FiTwitter /></a>
-                                    <a href="#" className="social-icon-refined"><FiInstagram /></a>
-                                </div> */}
-                            </div>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
             </div>
         </section>
-    )
+    );
 }
 
-export default Team
+export default Team;

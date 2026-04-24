@@ -6,20 +6,20 @@ function FAQ() {
 
     const faqs = [
         {
-            question: 'Quels services proposez-vous chez Smile ?',
-            answer: 'Nous proposons une vaste gamme de services spécialisés : Consultation & Diagnostic, Implantologie, Blanchiment bucco-dentaire, Soins & Prothèses, Orthodontie, Pédodontie (soins enfants), Chirurgie Maxillo-faciale, Endodontie, Radiologie 3D (CBCT) et Odontologie Restauratrice.'
+            question: 'Quels services spécialisés proposez-vous à la Global Dental Clinic ?',
+            answer: 'Nous offrons une gamme complète de soins incluant l\'Implantologie, la Dentisterie Esthétique (facettes, blanchiment), l\'Orthodontie (gouttières transparentes), les Soins Pédiatriques, la Chirurgie Maxillo-Faciale, l\'Endodontie et la Radiologie Dentaire 3D.'
         },
         {
-            question: 'Comment prendre rendez-vous ?',
-            answer: 'Vous pouvez prendre rendez-vous par téléphone, par email ou directement via notre formulaire de contact en ligne. Nous vous répondrons dans les plus brefs délais.'
+            question: 'Comment puis-je prendre rendez-vous ?',
+            answer: 'Vous pouvez réserver via notre formulaire en ligne, en appelant notre ligne dédiée aux patients, ou en nous envoyant un e-mail. Notre équipe de planification confirmera votre créneau immédiatement.'
         },
         {
-            question: 'Acceptez-vous les urgences bucco-dentaires ?',
-            answer: 'Oui, nous assurons une prise en charge des Urgences 24h/24 & 7j/7. En cas de douleur aiguë ou d\'accident, contactez-nous immédiatement au numéro d\'urgence.'
+            question: 'Acceptez-vous les urgences dentaires ?',
+            answer: 'Oui, nous assurons des soins dentaires d\'urgence 24h/24 et 7j/7. Si vous ressentez une douleur aiguë ou avez subi un traumatisme dentaire, veuillez contacter notre ligne d\'urgence immédiatement.'
         },
         {
-            question: 'Quels modes de paiement acceptez-vous ?',
-            answer: 'Nous acceptons les paiements par Orange Money, MoMo, espèces et chèques. Nous proposons également des facilités de paiement pour les traitements importants.'
+            question: 'Quels sont les modes de paiement et options d\'assurance disponibles ?',
+            answer: 'Nous acceptons toutes les cartes de crédit principales, les virements bancaires et sommes affiliés à la plupart des principaux fournisseurs d\'assurance dentaire. Nous proposons également des plans de financement flexibles pour les interventions esthétiques ou chirurgicales importantes.'
         }
     ]
 
@@ -28,49 +28,47 @@ function FAQ() {
     }
 
     return (
-        <section className="faq" id="faq">
+        <section className="faq-premium" id="faq">
             <div className="container">
-                <div className="faq-header-refined">
-                    <h4 className="faq-subtitle-refined">FAQ</h4>
-                    <h2 className="faq-title-refined">Foire aux questions</h2>
-                </div>
-
-                <div className="faq-container">
-                    <div className="faq-left" data-aos="fade-right">
-                        <h3>Questions fréquentes</h3>
-                        <p>
-                            Vous avez des questions ? Nous avons les réponses. N'hésitez pas à nous contacter pour plus d'informations.
+                <div className="faq-wrapper-premium">
+                    <div className="faq-content-left" data-aos="fade-right">
+                        <span className="faq-badge-premium">FAQ</span>
+                        <h2 className="faq-title-premium">Questions Fréquemment Posées</h2>
+                        <p className="faq-desc-premium">
+                            Trouvez des réponses claires et détaillées à vos questions sur nos procédures, nos politiques et nos pratiques.
                         </p>
-                        <div className="faq-contact-item">
-                            <div className="faq-contact-icon"><FiPhone /></div>
-                            <div>
-                                <strong>Téléphone</strong>
-                                <span>+237 233 44 45 68</span>
+                        <div className="faq-contact-box">
+                            <div className="contact-row">
+                                <div className="icon-box"><FiPhone /></div>
+                                <div>
+                                    <strong>Téléphone</strong>
+                                    <span>+1 (234) 567-890</span>
+                                </div>
                             </div>
-                        </div>
-                        <div className="faq-contact-item">
-                            <div className="faq-contact-icon"><FiMail /></div>
-                            <div>
-                                <strong>Email</strong>
-                                <span>cabinetssmile@yahoo.com</span>
+                            <div className="contact-row">
+                                <div className="icon-box"><FiMail /></div>
+                                <div>
+                                    <strong>Email</strong>
+                                    <span>contact@globaldentalclinic.com</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="faq-accordion" data-aos="fade-left">
+                    <div className="faq-accordion-premium" data-aos="fade-left">
                         {faqs.map((faq, index) => (
                             <div
                                 key={index}
-                                className={`faq-item ${activeIndex === index ? 'active' : ''}`}
+                                className={`faq-row-premium ${activeIndex === index ? 'active' : ''}`}
                             >
                                 <button
-                                    className="faq-question"
+                                    className="faq-question-btn"
                                     onClick={() => toggleFaq(index)}
                                 >
                                     {faq.question}
-                                    <span className="faq-icon"><FiPlus /></span>
+                                    <span className="faq-cross"><FiPlus /></span>
                                 </button>
-                                <div className="faq-answer">
+                                <div className="faq-answer-panel">
                                     <p>{faq.answer}</p>
                                 </div>
                             </div>

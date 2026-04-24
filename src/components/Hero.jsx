@@ -10,61 +10,77 @@ function Hero() {
     const slides = [
         {
             id: 1,
-            image: '/images/hero/hero-1.png',
+            image: '/images/hero/hero-1.jpg',
             subtitle: 'Souriez en toute confiance, chaque jour',
-            title: 'La clinique dentaire assure votre  prise en charge continue, 24 heures sur 24 et 7 jours sur 7.',
-            description: 'Nous prenons soin de vous grâce à des traitements bucco-dentaires modernes, sûrs et adaptés à toute la famille. Notre équipe de professionnels vous accompagne pour une santé bucco-dentaire durable.',
+            title: 'Des Soins Continus\n24h/24 & 7j/7',
+            description: 'Nous prenons soin de vous grâce à des traitements bucco-dentaires modernes, sûrs et adaptés à toute la famille. Notre équipe vous accompagne vers une santé durable.',
             cta: 'Explorer Nos Services'
         },
         {
             id: 2,
             image: '/images/hero/hero-2.jpg',
-            subtitle: 'Technologie de pointe',
-            title: 'Un plateau technique moderne assurant des soins sécurisés et un confort optimal.',
-            description: 'Nous nous appuyons sur des technologies récentes afin d’améliorer la précision des diagnostics et de proposer des traitements adaptés et aussi confortables que possible.',
+            subtitle: 'Équipements adaptés',
+            title: 'Un Plateau Technique\nComplet',
+            description: 'Nous disposons des outils nécessaires pour vous proposer des soins attentifs et le confort que vous attendez. Notre équipe vous accompagne vers une santé durable.',
             cta: 'Découvrir nos équipements'
         },
         {
             id: 3,
             image: '/images/hero/hero-3.jpg',
-            subtitle: 'Équipe d\'experts',
-            title: 'Des professionnels passionnés à votre écoute',
-            description: 'Nos dentistes qualifiés s’engagent chaque jour à proposer des soins attentifs et adaptés aux besoins de chaque patient.',
-            cta: 'Rencontrez l\'équipe'
+            subtitle: "Une Équipe Dévouée",
+            title: 'Des Professionnels\nÀ Votre Écoute',
+            description: 'Notre équipe s’engage chaque jour à proposer des soins attentifs, personnalisés et adaptés aux besoins de chaque patient.',
+            cta: "Rencontrez l'équipe"
         }
     ];
 
     return (
-        <section className="hero-carousel">
+        <section className="hero-premium-full">
             <Swiper
                 modules={[Autoplay, Pagination, EffectFade]}
                 effect={'fade'}
-                speed={1000}
+                speed={1500}
                 autoplay={{
-                    delay: 5000,
+                    delay: 5500,
                     disableOnInteraction: false,
                 }}
                 pagination={{
                     clickable: true,
-                    dynamicBullets: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + ' hero-custom-bullet"></span>';
+                    },
                 }}
                 loop={true}
-                className="mySwiper"
+                className="hero-swiper-container"
             >
                 {slides.map((slide) => (
                     <SwiperSlide key={slide.id}>
                         <div
-                            className="hero-slide"
-                            style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url(${slide.image})` }}
+                            className="hero-slide-premium"
+                            style={{ backgroundImage: `url(${slide.image})` }}
                         >
-                            <div className="hero-container-full">
-                                <div className="hero-slide-content animate-fade-in">
-                                    <span className="hero-slide-subtitle">{slide.subtitle}</span>
-                                    <h1 className="hero-slide-title">{slide.title}</h1>
-                                    <p className="hero-slide-description">{slide.description}</p>
-                                    <div className="hero-slide-buttons">
-                                        <a href="#services" className="btn btn-primary hero-cta">
+                            {/* Cinematic deep gradient overlay */}
+                            <div className="hero-cinematic-overlay"></div>
+
+                            <div className="container hero-content-container">
+                                <div className="hero-glass-card animate-fade-in-up">
+                                    <div className="hero-badge-glass">
+                                        <span className="badge-dot"></span>
+                                        {slide.subtitle}
+                                    </div>
+                                    <h1 className="hero-title-premium">
+                                        {slide.title.split('\n').map((line, idx) => (
+                                            <span key={idx} className="title-line">{line}</span>
+                                        ))}
+                                    </h1>
+                                    <p className="hero-desc-premium">{slide.description}</p>
+                                    <div className="hero-actions-premium">
+                                        <a href="#services" className="btn-premium-solid">
                                             {slide.cta}
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                                        </a>
+                                        <a href="/appointment" className="btn-premium-outline">
+                                            Prendre Rendez-vous
                                         </a>
                                     </div>
                                 </div>

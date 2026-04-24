@@ -29,12 +29,12 @@ function Contact() {
         try {
             await addDoc(collection(db, 'messages'), {
                 ...formData,
-                source: 'Accueil',
+                source: 'Home Contact Premium',
                 status: 'unread',
                 createdAt: serverTimestamp()
             })
 
-            toast.success('Message envoyé avec succès ! Nous vous répondrons bientôt.')
+            toast.success('Message envoyé avec succès. Nous vous répondrons sous peu.')
             setFormData({
                 name: '',
                 email: '',
@@ -43,108 +43,109 @@ function Contact() {
             })
         } catch (error) {
             console.error('Error sending message:', error)
-            toast.error('Une erreur est survenue lors de l\'envoi. Veuillez réessayer.')
+            toast.error('Impossible d\'envoyer le message. Veuillez réessayer ou nous appeler directement.')
         } finally {
             setLoading(false)
         }
     }
 
     return (
-        <section className="contact-refined" id="contact">
+        <section className="contact-premium" id="contact">
             <ToastContainer />
             <div className="container">
-                <div className="contact-header-refined">
-                    <h4 className="contact-subtitle-refined">Contact</h4>
-                    <h2 className="contact-title-refined">Nous vous répondrons dès que possible</h2>
-                </div>
+                <div className="contact-wrapper-premium">
+                    <div className="contact-info-panel" data-aos="fade-right">
+                        <span className="contact-badge-premium">Contactez-Nous</span>
+                        <h2 className="contact-title-premium">Nous sommes là pour vous redonner le sourire</h2>
+                        <p className="contact-desc-premium">
+                            Contactez-nous pour planifier votre prochain rendez-vous ou pour consulter nos experts concernant vos préoccupations dentaires.
+                        </p>
 
-                <div className="contact-container-refined">
-                    <form className="contact-form-refined" onSubmit={handleSubmit} data-aos="flip-left">
-                        <h3 className="form-title-refined">Envoyez-nous un message</h3>
-                        <div className="form-grid-refined">
-                            <div className="form-group-refined">
-                                <label htmlFor="name">Nom complet</label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    placeholder="Votre nom"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                            <div className="form-group-refined">
-                                <label htmlFor="email">Email</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    placeholder="votre@email.com"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                        </div>
-                        <div className="form-group-refined">
-                            <label htmlFor="phone">Téléphone</label>
-                            <input
-                                type="tel"
-                                id="phone"
-                                placeholder="06 12 34 56 78"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-                        <div className="form-group-refined">
-                            <label htmlFor="message">Message</label>
-                            <textarea
-                                id="message"
-                                placeholder="Décrivez votre demande..."
-                                value={formData.message}
-                                onChange={handleChange}
-                                required
-                            ></textarea>
-                        </div>
-                        <button type="submit" className="btn-contact-refined" disabled={loading}>
-                            {loading ? <><FiRefreshCw className="spin" /> Envoi...</> : 'Envoyer le message'}
-                        </button>
-                    </form>
-
-                    <div className="contact-info-refined" data-aos="fade-left">
-                        <h3 className="info-title-refined">Nos coordonnées</h3>
-                        <p>N'hésitez pas à nous contacter pour toute question ou pour prendre rendez-vous.</p>
-
-                        <div className="contact-details-refined">
-                            <div className="contact-item-refined">
-                                <div className="contact-icon-refined"><FiPhone /></div>
-                                <div className="contact-text-refined">
+                        <div className="contact-details-grid">
+                            <div className="contact-item-premium">
+                                <div className="icon-circle"><FiPhone /></div>
+                                <div className="detail-text">
                                     <strong>Téléphone</strong>
-                                    <span>+237 233 44 45 68</span>
+                                    <span>+237 233 444 568</span>
                                 </div>
                             </div>
-                            <div className="contact-item-refined">
-                                <div className="contact-icon-refined"><FiMail /></div>
-                                <div className="contact-text-refined">
+                            <div className="contact-item-premium">
+                                <div className="icon-circle"><FiMail /></div>
+                                <div className="detail-text">
                                     <strong>Email</strong>
-                                    <span>cabinetssmile@yahoo.com</span>
+                                    <span>GlobalDentalClinic@yahoo.com</span>
                                 </div>
                             </div>
-                            <div className="contact-item-refined">
-                                <div className="contact-icon-refined"><FiMapPin /></div>
-                                <div className="contact-text-refined">
+                            <div className="contact-item-premium">
+                                <div className="icon-circle"><FiMapPin /></div>
+                                <div className="detail-text">
                                     <strong>Adresse</strong>
-                                    <span>Bafoussam - Tamdja, 1er étage Immeuble Quifeurou</span>
+                                    <span>Douala, Cameroun</span>
                                 </div>
                             </div>
-                            <div className="contact-item-refined">
-                                <div className="contact-icon-refined"><FiClock /></div>
-                                <div className="contact-text-refined">
+                            <div className="contact-item-premium">
+                                <div className="icon-circle"><FiClock /></div>
+                                <div className="detail-text">
                                     <strong>Horaires</strong>
-                                    <span>Ouvert 24h/24 & 7j/7</span>
+                                    <span>Lun-Ven: 8h - 18h<br/>Sam: 9h - 14h</span>
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="contact-form-panel" data-aos="fade-left">
+                        <form className="form-premium" onSubmit={handleSubmit}>
+                            <h3>Envoyer un Message</h3>
+                            <div className="form-row-premium">
+                                <div className="input-group">
+                                    <label htmlFor="name">Nom Complet</label>
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        placeholder="Jean Dupont"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+                                <div className="input-group">
+                                    <label htmlFor="email">Adresse Email</label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="jean@exemple.com"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            <div className="input-group">
+                                <label htmlFor="phone">Numéro de Téléphone</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    placeholder="+1 (555) 000-0000"
+                                    value={formData.phone}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="input-group">
+                                <label htmlFor="message">Comment pouvons-nous vous aider ?</label>
+                                <textarea
+                                    id="message"
+                                    placeholder="Décrivez vos symptômes ou votre demande..."
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
+                                    rows="4"
+                                ></textarea>
+                            </div>
+                            <button type="submit" className="btn-submit-premium" disabled={loading}>
+                                {loading ? <><FiRefreshCw className="spin" /> Envoi en cours...</> : 'Envoyer le Message'}
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

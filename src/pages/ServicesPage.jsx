@@ -1,4 +1,6 @@
 import CTA from '../components/CTA'
+import { FiArrowRight } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 
 const servicesData = [
     {
@@ -10,7 +12,7 @@ const servicesData = [
     {
         id: "implantologie",
         title: "Implantologie",
-        description: "Retrouvez le confort et l'esthétique d'une dentition complète. Nous utilisons des implants de haute technologie pour remplacer les dents manquantes de manière durable et naturelle.",
+        description: "Retrouvez le confort et l'esthétique d'une dentition complète. Nous utilisons des implants adaptés pour remplacer les dents manquantes de manière naturelle.",
         image: "/images/services/implantologie.jpg"
     },
     {
@@ -22,7 +24,7 @@ const servicesData = [
     {
         id: "prothese",
         title: "Soins & Prothèses Dentaires",
-        description: "Expertise complète pour restaurer la fonction et l'esthétique. Qu'il s'agisse de couronnes, de ponts ou de prothèses amovibles, nous concevons des solutions sur mesure.",
+        description: "Des soins attentifs pour restaurer la fonction et l'esthétique. Qu'il s'agisse de couronnes, de ponts ou de prothèses amovibles, nous concevons des solutions sur mesure.",
         image: "/images/services/prothese-dentaire.jpg"
     },
     {
@@ -40,7 +42,7 @@ const servicesData = [
     {
         id: "chirurgie",
         title: "Chirurgie Traumatologique & Maxillo-faciale",
-        description: "Expertise chirurgicale pour les cas complexes. Extractions de dents de sagesse, greffes osseuses et interventions spécialisées réalisées avec la plus grande précision et sécurité.",
+        description: "Soin chirurgical pour les cas complexes. Extractions de dents de sagesse, greffes osseuses et interventions spécialisées réalisées avec précision et sécurité.",
         image: "/images/services/chirurgie-maxillo.jpg"
     },
     {
@@ -51,8 +53,8 @@ const servicesData = [
     },
     {
         id: "radiologie",
-        title: " Unité d'imagerie odontostomatologique numérique (CBCT-3D)",
-        description: "Imagerie de pointe pour un diagnostic précis. Équipés de Cone Beam (Scanner 3D) et de panoramiques numériques, nous réduisons l'exposition aux rayons X tout en augmentant la précision.",
+        title: "Imagerie Odontostomatologique (CBCT-3D)",
+        description: "Outils d'imagerie pour un diagnostic précis. Équipés de Cone Beam (Scanner 3D) et de panoramiques numériques, nous veillons à votre sécurité tout en augmentant la précision.",
         image: "/images/services/radiologie-numerique.jpg"
     },
     {
@@ -65,31 +67,34 @@ const servicesData = [
 
 function ServicesPage() {
     return (
-        <div className="services-page">
-            {/* Hero Section */}
-            <div className="services-page-hero" data-aos="fade-in">
-                <div className="services-page-hero-content">
-                    <h4>Nos services</h4>
-                    <h1>Votre sourire, notre priorité.</h1>
+        <div className="services-page-modern">
+            {/* Shared Premium Hero */}
+            <div className="page-hero-premium" style={{backgroundImage: 'url(/images/services-hero.jpg)'}} data-aos="fade-in">
+                <div className="hero-overlay"></div>
+                <div className="container hero-inner">
+                    <span className="hero-badge">Pôle d'Expertise</span>
+                    <h1 className="hero-heading">Des Soins Adaptés à Votre Sourire</h1>
                 </div>
             </div>
 
-            {/* Services List Section */}
-            <section className="services-list-section">
+            {/* Services Editorial Section */}
+            <section className="services-editorial-section">
                 <div className="container">
                     {servicesData.map((service, index) => (
                         <div
                             key={index}
                             id={service.id}
-                            className="service-detail-card"
-                            data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
+                            className="service-premium-row"
                         >
-                            <div className="service-detail-image">
+                            <div className="service-editorial-image" data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}>
                                 <img src={service.image} alt={service.title} />
                             </div>
-                            <div className="service-detail-content">
+                            <div className="service-editorial-content" data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}>
                                 <h2>{service.title}</h2>
                                 <p>{service.description}</p>
+                                <Link to="/contact" className="service-action-link">
+                                    Prendre rendez-vous <FiArrowRight />
+                                </Link>
                             </div>
                         </div>
                     ))}
